@@ -1,0 +1,444 @@
+/* ==========================================================
+   Mesa Certa · folha de estilos principal
+   ========================================================== */
+
+:root {
+  --cor-primaria: #7a2e1d;
+  --cor-primaria-escura: #5a2013;
+  --cor-secundaria: #f4a261;
+  --cor-fundo: #fdf8f3;
+  --cor-texto: #2b2118;
+  --cor-card: #ffffff;
+  --cor-borda: #cdbfb3;
+  --raio: 12px;
+  --sombra: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Box model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--cor-primaria);
+}
+
+main section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+/* Cabeçalho com position: sticky */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--cor-primaria);
+  color: #ffffff;
+  box-shadow: var(--sombra);
+}
+
+.brand {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Combinador descendente e pseudoclasses de estado */
+.main-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  background: rgba(255, 255, 255, 0.2);
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+/* Título com pseudoelemento ::after */
+.section-titulo::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 0.5rem;
+  background: var(--cor-secundaria);
+  border-radius: 2px;
+}
+
+/* Hero: flexbox no mobile */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  text-align: center;
+}
+
+.hero img {
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.hero .btn::after {
+  content: " →";
+}
+
+/* Botões */
+.btn {
+  display: inline-block;
+  background: var(--cor-primaria);
+  color: #ffffff;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background: var(--cor-primaria-escura);
+  border-color: var(--cor-primaria-escura);
+  transform: translateY(-2px);
+}
+
+.btn:focus {
+  outline: 3px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cor-primaria);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.btn-pequeno {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* Cards: grid responsivo */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.cards > .card h3 {
+  color: var(--cor-primaria);
+}
+
+.card {
+  position: relative;
+  background: var(--cor-card);
+  padding: 1.5rem;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--cor-secundaria);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+}
+
+.preco {
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin-bottom: 0;
+}
+
+/* Formulário em grid */
+#form-reserva {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  background: var(--cor-card);
+  padding: 1.5rem;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--cor-texto);
+}
+
+input[required],
+select[required] {
+  border-left: 4px solid var(--cor-primaria);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--cor-secundaria);
+  border-color: var(--cor-primaria);
+}
+
+input[aria-invalid="true"] {
+  border-color: #b00020;
+  background: #fff5f5;
+}
+
+.erro {
+  color: #b00020;
+  font-size: 0.9rem;
+  min-height: 1.1em;
+}
+
+.form-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+}
+
+#status {
+  color: #1f6b3a;
+  font-weight: 600;
+  min-height: 1.5em;
+  margin: 0;
+}
+
+/* Lista de reservas */
+.lista-reservas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reserva {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--cor-card);
+  padding: 1rem 1.25rem;
+  border-left: 6px solid var(--cor-primaria);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+}
+
+.reserva span {
+  display: block;
+  color: #6b5a4e;
+  font-size: 0.9rem;
+}
+
+#contador {
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+/* Rodapé */
+.site-footer {
+  background: #2b2118;
+  color: #f5ede6;
+  text-align: center;
+  padding: 2rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.4rem 0;
+}
+
+.site-footer a[href^="mailto"] {
+  color: var(--cor-secundaria);
+  font-weight: 700;
+}
+
+/* ==========================================================
+   Responsividade
+   ========================================================== */
+
+/* Tablet e computador */
+@media (min-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #form-reserva {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .campo-largo {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Computador: hero em duas colunas e três cards por linha */
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    text-align: left;
+  }
+
+  .hero .btn {
+    justify-self: start;
+  }
+}
+
+/* Celular pequeno: navegação compacta */
+@media (max-width: 380px) {
+  .main-nav a {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.35rem;
+  }
+
+  .site-header .brand {
+    font-size: 1.2rem;
+  }
+}
+
+/* ==========================================================
+   Impressão: mantém o conteúdo principal e oculta a navegação
+   ========================================================== */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .site-header {
+    position: static;
+    background: none;
+    color: #000000;
+    box-shadow: none;
+    border-bottom: 2px solid #000000;
+  }
+
+  .brand {
+    color: #000000;
+  }
+
+  .main-nav,
+  .btn,
+  #reservar,
+  .site-footer a[href^="mailto"] {
+    display: none;
+  }
+
+  .card,
+  .reserva,
+  #form-reserva {
+    box-shadow: none;
+    border: 1px solid #999999;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    display: block;
+  }
+
+  .hero img {
+    max-width: 50%;
+    margin: 0 auto;
+  }
+
+  .site-footer {
+    background: none;
+    color: #000000;
+  }
+}
