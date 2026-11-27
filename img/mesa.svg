@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="titulo-mesa">
+  <title id="titulo-mesa">Mesa posta com pratos, taças e vaso de flores</title>
+  <rect width="480" height="360" fill="#f4e6d8"/>
+  <rect x="0" y="260" width="480" height="100" fill="#e2c9ad"/>
+  <rect x="60" y="150" width="360" height="22" rx="8" fill="#7a2e1d"/>
+  <rect x="100" y="172" width="16" height="90" fill="#5a2013"/>
+  <rect x="364" y="172" width="16" height="90" fill="#5a2013"/>
+  <circle cx="160" cy="160" r="42" fill="#ffffff" stroke="#cdbfb3" stroke-width="4"/>
+  <circle cx="160" cy="160" r="26" fill="#f4a261"/>
+  <circle cx="320" cy="160" r="42" fill="#ffffff" stroke="#cdbfb3" stroke-width="4"/>
+  <circle cx="320" cy="160" r="26" fill="#f4a261"/>
+  <path d="M220 120 h40 l-4 40 q-16 10 -32 0 z" fill="#b00020" opacity="0.85"/>
+  <path d="M232 160 v-10" stroke="#5a2013" stroke-width="3"/>
+  <rect x="222" y="104" width="36" height="20" rx="4" fill="#ffffff" opacity="0.0"/>
+  <path d="M210 100 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0" fill="none" stroke="#1f6b3a" stroke-width="3"/>
+  <circle cx="220" cy="100" r="8" fill="#f4a261"/>
+  <circle cx="240" cy="92" r="8" fill="#ffffff"/>
+  <circle cx="260" cy="100" r="8" fill="#f4a261"/>
+</svg>
